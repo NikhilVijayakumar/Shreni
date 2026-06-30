@@ -21,10 +21,10 @@ Dependency Resolution sits between Organizational Validation and Capability Extr
 Analyzes all validated domain objects and constructs a directed graph where edges represent dependencies between entities (Persona requires Skill, Workflow requires Skill, etc.).
 
 ### Cycle Detector
-Walks the graph using DFS with cycle detection. If a cycle is found, compilation halts and the exact cycle path is reported.
+Walks the graph using graph traversal with cycle detection. If a cycle is found, compilation halts and the exact cycle path is reported.
 
 ### Topological Sorter
-Produces a deterministic topological ordering of all assets using Kahn's algorithm, ensuring stable output across identical inputs.
+Produces a deterministic topological ordering of all assets using stable topological sort, ensuring stable output across identical inputs.
 
 ---
 
@@ -47,7 +47,7 @@ Dependency Graph (Passed to Capability Extraction)
 
 ## Runtime Constraints
 * The dependency graph must be built deterministically — same input always produces identical graph topology.
-* Cycle detection must complete in O(V + E) time to handle large organizations.
+* Cycle detection must complete efficiently to handle large organizations.
 * Topological sort must use stable ordering for nodes with equal priority to guarantee deterministic output.
 
 ## Security Considerations
