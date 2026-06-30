@@ -1,0 +1,13 @@
+# Shreni Platform Configuration
+
+[compiler]
+strict_mode = true
+fail_fast = true
+
+[intelligence]
+default_provider = "local"
+embedding_model = "all-minilm"
+
+[runtime]
+port = 8080
+enable_reflection = true
