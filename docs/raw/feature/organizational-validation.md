@@ -1,8 +1,8 @@
-# Feature: Organization Audit
+# Feature: Organizational Validation
 
 ## Purpose
 
-Organization Audit assesses the systemic health of a compiled organization, producing diagnostics about its structure independently of any specific task or mission.
+Organizational Validation assesses the systemic health of a compiled organization, producing diagnostics about its structure independently of any specific task or mission.
 
 ## Functional Requirements
 
@@ -16,8 +16,8 @@ Organization Audit assesses the systemic health of a compiled organization, prod
 
 * Given an organization with 10 Engineers and 0 QA Personas, the system reports a missing domain diagnostic.
 * Given an organization where two distinct Personas own the exact same Workflow, the system reports a redundancy diagnostic.
-* The audit executes deterministically and outputs a diagnostic summary.
+* The validation executes deterministically and outputs a diagnostic summary.
 
 ## Traceability
 
-* Traces to: Vision (Platform Intelligence)
+* Traces to: Vision (Compiler First)
