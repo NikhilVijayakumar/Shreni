@@ -190,6 +190,26 @@ Shreni succeeds when:
 
 ---
 
+# Non-Goals
+
+Shreni intentionally does not provide:
+
+* Vault editing
+* Persona authoring
+* Workflow authoring
+* Protocol authoring
+* Policy authoring
+* Organization approval
+* Project management
+* Persistent memory
+* Conversation history
+* User interface
+* Long-term state management
+
+These responsibilities belong to external systems.
+
+---
+
 # Summary
 
 Shreni is a compiler-first platform for AI organizations.
