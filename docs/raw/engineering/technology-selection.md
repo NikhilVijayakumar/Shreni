@@ -6,6 +6,8 @@ This document explains the rationale behind the technology choices for the Shren
 
 Technology selection is driven by our core engineering principles: Compiler First, Stateless Runtime, Determinism, and Minimal Dependencies.
 
+No internally-managed shared libraries exist yet, so no External Context documents are referenced. If shared engineering dependencies arise in the future, they will be documented under `docs/raw/external-context/`.
+
 ---
 
 ## Programming Language: Rust

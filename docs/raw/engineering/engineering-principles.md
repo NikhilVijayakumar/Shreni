@@ -47,7 +47,6 @@ Engineering knowledge is isolated. One Vault defines exactly one organization, w
 ## Traceability
 
 This document derives from:
-* Vision
 * Architecture: System Overview
 
 Engineering Principles provide the foundation for:
