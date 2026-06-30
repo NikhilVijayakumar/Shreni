@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document provides a high-level architectural overview of Shreni.
+This document provides a high-level architectural overview of the Shreni platform.
 
 Shreni is a compiler-first platform that translates approved AI organization Vaults into stateless MCP services. The system intentionally separates authoring from execution and relies on external platforms for persistent state management.
 
@@ -116,7 +116,6 @@ Vaults define organization structure. See [Vault Architecture](vault-architectur
 This document derives from:
 
 * Vision
-* README
 
 This document provides architectural context for:
 
