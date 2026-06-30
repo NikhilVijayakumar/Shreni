@@ -17,4 +17,4 @@ Team Protocol Generation creates the temporary governance rules and communicatio
 
 ## Traceability
 
-* Traces to: Vision (Governance and Collaboration Patterns)
+* Traces to: Vision (Organizations Instead of Agents)

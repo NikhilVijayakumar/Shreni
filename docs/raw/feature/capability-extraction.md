@@ -18,4 +18,4 @@ Capability Extraction is responsible for reading a validated Shreni Vault and ma
 
 ## Traceability
 
-* Traces to: Vision (Reusable AI Organizations)
+* Traces to: Vision (Compiler First)

@@ -15,7 +15,7 @@ Vault Reference Validation ensures that all internal entity references within a 
 
 * Given a Workflow that references a non-existent Skill, the system emits a reference error.
 * Given a Persona that references a non-existent Protocol, the system halts compilation.
-* Given a Vault where all references resolve, the system proceeds to semantic validation.
+* Given a Vault where all references resolve, the system proceeds to the next compilation stage.
 
 ## Traceability
 

@@ -18,4 +18,4 @@ Team Suggestion dynamically identifies and recommends a subset of Personas from 
 
 ## Traceability
 
-* Traces to: Vision (Reusable AI Organizations, Human Approved Organizations)
+* Traces to: Vision (Organizations Instead of Agents, Human Approved Organizations)

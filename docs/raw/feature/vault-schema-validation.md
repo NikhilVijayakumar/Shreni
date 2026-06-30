@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Vault Schema Validation ensures the structural correctness of a raw Shreni Vault before any semantic or organizational analysis occurs.
+Vault Schema Validation ensures the structural correctness of a raw Shreni Vault before any higher-level validation.
 
 ## Functional Requirements
 
@@ -15,7 +15,7 @@ Vault Schema Validation ensures the structural correctness of a raw Shreni Vault
 
 * Given a Vault with a missing required field, the system produces a schema validation error.
 * Given a Vault with incorrect data types, the system halts compilation.
-* Given a fully compliant Vault, the system proceeds to reference validation.
+* Given a fully compliant Vault, the system proceeds to the next compilation stage.
 
 ## Traceability
 

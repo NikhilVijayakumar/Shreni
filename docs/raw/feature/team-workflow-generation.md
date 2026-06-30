@@ -17,4 +17,4 @@ Team Workflow Generation creates a project-specific collaboration process outlin
 
 ## Traceability
 
-* Traces to: Vision (Dynamic Teams)
+* Traces to: Vision (Organizations Instead of Agents)

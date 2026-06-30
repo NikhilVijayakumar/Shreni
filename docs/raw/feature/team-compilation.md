@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Team Compilation takes the approved team, their generated workflows, protocols, and shared context, and packages them into an executable bundle for the MCP Runtime.
+Team Compilation takes the approved team, their generated workflows, protocols, and shared context, and packages them into an executable bundle for runtime execution.
 
 ## Functional Requirements
 
@@ -14,7 +14,7 @@ Team Compilation takes the approved team, their generated workflows, protocols, 
 
 * The system successfully compiles the Team Package.
 * The Package contains the specific subset of organizational capabilities required for the task, excluding unnecessary Personas or Skills.
-* The Package is ready for execution by the MCP Server.
+* The Package is ready for execution.
 
 ## Traceability
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Organization Compilation is the final step of the compiler pipeline. It takes the validated assets, extracted capabilities, and semantic indexes, and packages them into the final, executable Compiled Organization.
+Organization Compilation packages all processed organizational assets into a single, executable build.
 
 ## Functional Requirements
 
@@ -10,13 +10,13 @@ Organization Compilation is the final step of the compiler pipeline. It takes th
 2. **Graph Integration:** The system must include the Dependency Graph and Capability Graph in the build.
 3. **Index Integration:** The system must include the Semantic Index and Embeddings.
 4. **Metadata Generation:** The system must generate build metadata (version, timestamp, diagnostics summary).
-5. **Output Generation:** The system must produce a single, optimized output artifact ready for the MCP Runtime.
+5. **Output Generation:** The system must produce a single, optimized output artifact ready for consumption.
 
 ## Acceptance Criteria
 
 * The system successfully emits a Compiled Organization package without errors.
 * The output package contains all necessary registries and graphs.
-* The package can be loaded into the MCP Runtime successfully.
+* The package can be loaded and consumed successfully.
 
 ## Traceability
 

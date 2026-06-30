@@ -18,4 +18,4 @@ Organization Assessment evaluates whether a compiled organization possesses the 
 
 ## Traceability
 
-* Traces to: Vision (Platform Intelligence)
+* Traces to: Vision (Organizations Instead of Agents)
