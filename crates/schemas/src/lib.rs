@@ -16,10 +16,10 @@ pub struct Persona {
     pub responsibilities: Vec<String>,
     /// Professional experience and background (not fiction)
     pub backstory: String,
-    /// Required skills (IDs referencing Skill objects)
+    /// Skills this persona requires (IDs referencing Skill objects)
     #[serde(default)]
     pub required_skills: Vec<String>,
-    /// Associated workflows (IDs referencing Workflow objects)
+    /// Workflows this persona owns (IDs referencing Workflow objects)
     #[serde(default)]
     pub workflows: Vec<String>,
 }
@@ -33,9 +33,9 @@ pub struct Skill {
     pub name: String,
     /// Description of what the skill does
     pub description: String,
-    /// Expected input parameters (could be further typed in the future)
+    /// Expected execution parameters
     #[serde(default)]
-    pub input_parameters: std::collections::HashMap<String, String>,
+    pub execution_parameters: std::collections::HashMap<String, String>,
 }
 
 /// A Workflow defines how work is executed.
@@ -43,8 +43,6 @@ pub struct Skill {
 pub struct Workflow {
     /// Unique identifier for the workflow
     pub id: String,
-    /// Descriptive name
-    pub name: String,
     /// Scope of the workflow (e.g., "Persona", "Team")
     pub scope: String,
     /// Ordered sequence of steps
@@ -78,8 +76,6 @@ pub struct Policy {
 pub struct Template {
     /// Unique identifier
     pub id: String,
-    /// Name of the template
-    pub name: String,
     /// Structural format (e.g., Markdown structure)
     pub format: String,
 }
@@ -107,7 +103,8 @@ mod tests {
         assert_eq!(persona.id, "person_architect");
         assert_eq!(persona.name, "Alice Architect");
         assert_eq!(persona.responsibilities.len(), 2);
-        assert_eq!(persona.required_skills[0], "sk_diagram");
+        assert_eq!(persona.required_skills.len(), 2);
+        assert_eq!(persona.workflows.len(), 1);
     }
 
     #[test]
@@ -117,7 +114,7 @@ mod tests {
             "id": "sk_python",
             "name": "Python Execution",
             "description": "Runs Python scripts",
-            "input_parameters": {
+            "execution_parameters": {
                 "script_path": "string",
                 "timeout": "integer"
             }
@@ -126,6 +123,6 @@ mod tests {
 
         let skill: Skill = serde_json::from_str(json_data).unwrap();
         assert_eq!(skill.id, "sk_python");
-        assert_eq!(skill.input_parameters.get("script_path").unwrap(), "string");
+        assert_eq!(skill.execution_parameters.get("script_path").unwrap(), "string");
     }
 }

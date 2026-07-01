@@ -1,0 +1,61 @@
+use std::path::Path;
+
+use common::config::EmbeddingProviderConfig;
+use common::embedding::{EmbeddingProvider, HashEmbeddingProvider, OllamaEmbeddingProvider, OpenAiEmbeddingProvider};
+use common::Config;
+use common::Result;
+
+use crate::capability;
+use crate::dependency;
+use crate::domain::{CompiledBuild, Diagnostics, OrganizationMetadata};
+use crate::embedding;
+use crate::optimize;
+use crate::organizational;
+use crate::reference;
+use crate::schema;
+use crate::semantic;
+
+fn build_embedding_provider(config: &Config) -> Box<dyn EmbeddingProvider> {
+    match &config.embedding_provider {
+        EmbeddingProviderConfig::Hash => Box::new(HashEmbeddingProvider),
+        EmbeddingProviderConfig::Ollama { base_url, model } => {
+            Box::new(OllamaEmbeddingProvider::new(base_url, model))
+        }
+        EmbeddingProviderConfig::OpenAI { api_key, model, base_url } => {
+            Box::new(OpenAiEmbeddingProvider::new(api_key, model, base_url))
+        }
+    }
+}
+
+pub fn compile(vault_path: &Path, config: &Config) -> Result<CompiledBuild> {
+    let registry = schema::validate_schema(vault_path)?;
+
+    reference::validate_references(&registry)?;
+
+    semantic::validate_semantic(&registry)?;
+
+    let diagnostics: Diagnostics = organizational::validate_organizational(&registry);
+
+    let dependency_graph = dependency::resolve_dependencies(&registry)?;
+
+    let capability_graph = capability::extract_capabilities(&registry);
+
+    let embedding_provider = build_embedding_provider(config);
+    let semantic_index = embedding::generate_embeddings(&registry, embedding_provider.as_ref())?;
+
+    let metadata = OrganizationMetadata::new(&vault_path.to_string_lossy(), &registry);
+
+    let build = CompiledBuild {
+        metadata,
+        registry,
+        capability_graph,
+        dependency_graph,
+        semantic_index,
+        diagnostics,
+        content_hash: String::new(),
+    };
+
+    let build = optimize::optimize(build)?;
+
+    Ok(build)
+}

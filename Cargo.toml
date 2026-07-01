@@ -23,6 +23,8 @@ thiserror = "2"
 tracing = "0.1"
 clap = { version = "4", features = ["derive"] }
 sha2 = "0.10"
+reqwest = "0.12"
+tracing-subscriber = "0.3"
 
 common = { path = "crates/common" }
 schemas = { path = "crates/schemas" }
