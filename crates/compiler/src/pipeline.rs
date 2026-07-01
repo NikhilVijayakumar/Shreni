@@ -3,8 +3,9 @@ use std::path::Path;
 use common::config::EmbeddingProviderConfig;
 use common::embedding::{EmbeddingProvider, HashEmbeddingProvider, OllamaEmbeddingProvider, OpenAiEmbeddingProvider};
 use common::Config;
-use common::Result;
+use common::{Result, VaultError};
 
+use crate::cache;
 use crate::capability;
 use crate::dependency;
 use crate::domain::{CompiledBuild, Diagnostics, OrganizationMetadata};
@@ -28,6 +29,14 @@ fn build_embedding_provider(config: &Config) -> Box<dyn EmbeddingProvider> {
 }
 
 pub fn compile(vault_path: &Path, config: &Config) -> Result<CompiledBuild> {
+    if let Some(cached) = cache::load_cache(vault_path)? {
+        if !cache::needs_recompile(vault_path, &cached)? {
+            return Err(VaultError::Configuration(
+                "Cached build is up-to-date; no recompilation needed".into(),
+            ));
+        }
+    }
+
     let registry = schema::validate_schema(vault_path)?;
 
     reference::validate_references(&registry)?;
@@ -56,6 +65,8 @@ pub fn compile(vault_path: &Path, config: &Config) -> Result<CompiledBuild> {
     };
 
     let build = optimize::optimize(build)?;
+
+    let _ = cache::check_or_update(vault_path, &build);
 
     Ok(build)
 }

@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use common::{Result, VaultError};
 
 use crate::domain::DomainRegistry;
@@ -14,36 +12,11 @@ pub fn validate_semantic(registry: &DomainRegistry) -> Result<()> {
             }
         }
 
-        let persona_skills: HashSet<&str> = persona.required_skills.iter().map(|s| s.as_str()).collect();
-
         for wf_id in &persona.workflows {
-            if let Some(workflow) = registry.workflows.get(wf_id) {
-                for step in &workflow.steps {
-                    if registry.personas.contains_key(step) {
-                        return Err(VaultError::SemanticValidation {
-                            message: format!(
-                                "Persona '{}' has Workflow '{}' referencing Persona '{}' as a step",
-                                pid, wf_id, step
-                            ),
-                        });
-                    }
-                }
-
-                let unowned: Vec<&str> = workflow
-                    .steps
-                    .iter()
-                    .filter(|s| registry.skills.contains_key(*s) && !persona_skills.contains(s.as_str()))
-                    .map(|s| s.as_str())
-                    .collect();
-
-                if !unowned.is_empty() {
-                    return Err(VaultError::SemanticValidation {
-                        message: format!(
-                            "Persona '{}' has Workflow '{}' using skills {} not directly required",
-                            pid, wf_id, unowned.join(", ")
-                        ),
-                    });
-                }
+            if !registry.workflows.contains_key(wf_id) {
+                return Err(VaultError::SemanticValidation {
+                    message: format!("Persona '{}' has workflow '{}' which does not exist", pid, wf_id),
+                });
             }
         }
     }

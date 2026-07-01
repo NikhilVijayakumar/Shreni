@@ -1,0 +1,8 @@
+{
+    "id": "sk_react",
+    "name": "React",
+    "description": "Build React components",
+    "execution_parameters": {
+        "component_path": "string"
+    }
+}

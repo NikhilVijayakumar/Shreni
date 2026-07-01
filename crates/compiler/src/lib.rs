@@ -1,3 +1,4 @@
+pub mod cache;
 pub mod capability;
 pub mod dependency;
 pub mod domain;

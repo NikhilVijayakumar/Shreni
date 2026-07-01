@@ -1,0 +1,5 @@
+{
+    "id": "pr_code_review",
+    "scope": "Team",
+    "rules": ["policy:review_gate must approve all PRs"]
+}

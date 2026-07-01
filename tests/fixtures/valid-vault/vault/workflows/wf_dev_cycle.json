@@ -1,0 +1,5 @@
+{
+    "id": "wf_dev_cycle",
+    "scope": "Persona",
+    "steps": ["sk_python", "sk_react"]
+}

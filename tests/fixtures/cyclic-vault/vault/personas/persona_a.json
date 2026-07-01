@@ -1,0 +1,10 @@
+{
+    "id": "persona_a",
+    "name": "Alice",
+    "role": "Developer",
+    "goal": "Build features",
+    "responsibilities": ["Code"],
+    "backstory": "5 years exp.",
+    "required_skills": ["sk_python"],
+    "workflows": ["wf_a"]
+}

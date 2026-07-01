@@ -1,0 +1,9 @@
+{
+    "id": "sk_python",
+    "name": "Python",
+    "description": "Write Python code",
+    "execution_parameters": {
+        "script_path": "string",
+        "timeout": "integer"
+    }
+}

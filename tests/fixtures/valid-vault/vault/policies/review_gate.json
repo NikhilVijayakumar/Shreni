@@ -1,0 +1,5 @@
+{
+    "id": "review_gate",
+    "name": "Review Gate Policy",
+    "description": "All code changes require at least one approval"
+}

@@ -1,0 +1,5 @@
+{
+    "id": "wf_a",
+    "scope": "Team",
+    "steps": ["persona_b"]
+}

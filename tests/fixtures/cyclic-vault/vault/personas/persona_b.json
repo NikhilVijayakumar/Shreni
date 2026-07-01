@@ -1,0 +1,10 @@
+{
+    "id": "persona_b",
+    "name": "Bob",
+    "role": "Reviewer",
+    "goal": "Review code",
+    "responsibilities": ["Review"],
+    "backstory": "3 years exp.",
+    "required_skills": ["sk_review"],
+    "workflows": ["wf_b"]
+}

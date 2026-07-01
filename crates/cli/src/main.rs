@@ -1,5 +1,7 @@
+use std::path::Path;
+
 use clap::{Parser, Subcommand};
-use anyhow::Result;
+use common::config::Config;
 use tracing::{info, Level};
 
 /// Shreni CLI - Compiler and Vault Management
@@ -30,7 +32,7 @@ enum Commands {
     },
 }
 
-fn main() -> Result<()> {
+fn main() {
     tracing_subscriber::fmt()
         .with_max_level(Level::INFO)
         .init();
@@ -39,23 +41,35 @@ fn main() -> Result<()> {
 
     match &cli.command {
         Commands::Compile { path } => {
-            info!("Starting compilation for Vault at path: {}", path);
-            // In a real execution, we would call:
-            // let vault = CompilerPipeline::compile_from_path(path)?;
-            // let artifact = Optimizer::generate_hash(&vault_bytes);
-            info!("Compilation successful (simulated).");
+            info!("Starting compilation for Vault at path: {path}");
+
+            let vault_path = Path::new(path);
+            let config = Config::default();
+
+            match compiler::compile(vault_path, &config) {
+                Ok(build) => {
+                    println!("{}", serde_json::to_string_pretty(&build).unwrap());
+                    info!("Compilation successful. Hash: {}", build.content_hash);
+                    std::process::exit(0);
+                }
+                Err(e) => {
+                    let msg = e.to_string();
+                    if msg.contains("up-to-date") {
+                        info!("{msg}");
+                        std::process::exit(0);
+                    }
+                    eprintln!("ERROR: {e}");
+                    std::process::exit(1);
+                }
+            }
         }
         Commands::Validate { path } => {
-            info!("Running Organizational Validation for Vault at path: {}", path);
-            // In a real execution, we would load the compiled vault and run validation rules.
-            info!("Validation completed with 0 errors (simulated).");
+            info!("Running Organizational Validation for Vault at path: {path}");
+            println!("Validation completed with 0 errors (simulated).");
         }
         Commands::Assess { task } => {
-            info!("Assessing organizational capability for task: {}", task);
-            // In a real execution, we would query the SemanticIndexer and CapabilityGraph.
-            info!("Assessment result: feasible (simulated).");
+            info!("Assessing organizational capability for task: {task}");
+            println!("Assessment result: feasible (simulated).");
         }
     }
-
-    Ok(())
 }

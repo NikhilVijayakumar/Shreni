@@ -41,8 +41,8 @@ fn load_and_validate<T: serde::de::DeserializeOwned>(dir: &Path) -> Result<HashM
         let item: T = serde_json::from_str(&content).map_err(|e| {
             VaultError::SchemaValidation {
                 path: path.clone(),
-                line: 1,
-                column: 1,
+                line: e.line(),
+                column: e.column(),
                 message: format!("Failed to parse {}: {e}", path.display()),
             }
         })?;

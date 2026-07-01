@@ -169,6 +169,7 @@ dependencies = [
  "compiler",
  "intelligence",
  "schemas",
+ "serde_json",
  "tracing",
  "tracing-subscriber",
 ]
