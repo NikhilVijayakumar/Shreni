@@ -1,0 +1,15 @@
+{
+  "file_hashes": {
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/workflows/wf_review_cycle.json": "293e7ea106c3d7f46783b55dfac4abc457f353b6bc66f41aaa5e2e07aa150be5",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/policies/review_gate.json": "105453a447d5f7eddbd1e5a33d4b646239af23300a58872e3978bc4d5fb814f3",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/skills/sk_react.json": "e207c9c31654de92c9b69b46bbc84e1f98d8ab172963422f9e49e31bf01d7f73",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/protocols/pr_code_review.json": "f4cbc57be6506f0350030459ea7bae1ea4ad9016c7dd370b3c12d47db93fbce6",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/personas/alice.json": "a762239c1eab13e0f75de5b84d2538688f7ee18b0ccff9f259dae0ebe713b7df",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/templates/report.json": "e149930f83800b001716c293b164ca63edc7abb25bb0cdd8071761d64c4cb9da",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/personas/bob.json": "2cbc15e8b51b89e61f295f34b8588b5ca0f893d660e78ea8038bf81d6589529e",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/skills/sk_review.json": "64bac90e102e5eb4f4eb53de74227d618f30b9d2e3363c52accbc3aa9651a47e",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/workflows/wf_dev_cycle.json": "aba74e0784083d7a36efe54638f3196c66ad41fde132184b41104d4c58631038",
+    "/home/dell/PycharmProjects/Shreni/tests/fixtures/valid-vault/vault/skills/sk_python.json": "66b907c0fee1397afb356989b3b3a38b30c8ef0b53536c135fc9d62357f44639"
+  },
+  "output_hash": "d4c86ec3c8aac5ab77d6f5103042f5db4d6ccc1c6f981a301c20afba73fcdc7c"
+}
